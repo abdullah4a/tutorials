@@ -52,48 +52,27 @@
         <outputDirectory>${project.build.directory}/${project.build.finalName}/WEB-INF/classes</outputDirectory>
         <plugins>
             <!-- GWT Maven Plugin -->
-            <plugin>
-                <groupId>net.ltgt.gwt.maven</groupId>
-                <artifactId>gwt-maven-plugin</artifactId>
-                <version>${gwt.plugin.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>compile</goal>
-                            <goal>test</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <moduleName>com.baeldung.Google_web_toolkit</moduleName>
-                    <moduleShortName>Google_web_toolkit</moduleShortName>
-                    <failOnError>true</failOnError>
-                    <!-- GWT compiler 2.8 requires 1.8, hence define sourceLevel here if you use a different 
-                        source language for java compilation -->
-                    <sourceLevel>${maven.compiler.source}</sourceLevel>
-                    <!-- Compiler configuration -->
-                    <compilerArgs>
-                        <!-- Ask GWT to create the Story of Your Compile (SOYC) (gwt:compile) -->
-                        <arg>-compileReport</arg>
-                        <arg>-XcompilerMetrics</arg>
-                    </compilerArgs>
-                    <!-- DevMode configuration -->
-                    <warDir>${project.build.directory}/${project.build.finalName}</warDir>
-                    <classpathScope>compile+runtime</classpathScope>
-                    <!-- URL(s) that should be opened by DevMode (gwt:devmode). -->
-                    <startupUrls>
-                        <startupUrl>Google_web_toolkit.html</startupUrl>
-                    </startupUrls>
-                </configuration>
-            </plugin>
-            <!-- Skip normal test execution, we use gwt:test instead -->
-            <plugin>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <skip>true</skip>
-                </configuration>
-            </plugin>
-        </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
     </build>
 
     <properties>
