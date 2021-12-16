@@ -24,7 +24,6 @@ bin/
 out/
 
 # VSCode
-.vscode/
 
 # Mac
 .DS_Store
@@ -100,3 +99,4 @@ spring-boot-modules/spring-boot-properties-3/*.log
 
 # SDKMan
 .sdkmanrc
+config.bat
