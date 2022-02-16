@@ -42,40 +42,27 @@
 
     <build>
         <plugins>
-            <plugin>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>${maven-compiler-plugin.version}</version>
-                <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                    <!-- Uncomment the following line to use the type annotations compiler. -->
-                    <!-- <fork>true</fork> -->
-                    <compilerArguments>
-                        <Xmaxerrs>10000</Xmaxerrs>
-                        <Xmaxwarns>10000</Xmaxwarns>
-                    </compilerArguments>
-                    <annotationProcessors>
-                        <!-- Add all the checkers you want to enable here -->
-                        <annotationProcessor>org.checkerframework.checker.nullness.NullnessChecker</annotationProcessor>
-                        <annotationProcessor>org.checkerframework.checker.interning.InterningChecker</annotationProcessor>
-                        <annotationProcessor>org.checkerframework.checker.fenum.FenumChecker</annotationProcessor>
-                        <annotationProcessor>org.checkerframework.checker.formatter.FormatterChecker</annotationProcessor>
-                        <annotationProcessor>org.checkerframework.checker.regex.RegexChecker</annotationProcessor>
-                    </annotationProcessors>
-                    <compilerArgs>
-                        <arg>-AprintErrorStack</arg>
-
-                        <!-- location of the annotated JDK, which comes from a Maven dependency -->
-                        <arg>-Xbootclasspath/p:${annotatedJdk}</arg>
-                        <!-- -->
-                        <!-- Uncomment the following line to use the type annotations compiler. -->
-                        <!-- <arg>-J-Xbootclasspath/p:${typeAnnotationsJavac}</arg> -->
-                        <!-- Uncomment the following line to turn type-checking warnings into errors. -->
-                        <arg>-Awarns</arg>
-                    </compilerArgs>
-                </configuration>
-            </plugin>
-        </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
     </build>
 
     <properties>

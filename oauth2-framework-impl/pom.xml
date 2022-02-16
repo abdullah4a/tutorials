@@ -49,39 +49,27 @@
         </resources>
         <pluginManagement>
             <plugins>
-                <plugin>
-                    <groupId>net.wasdev.wlp.maven.plugins</groupId>
-                    <artifactId>liberty-maven-plugin</artifactId>
-                    <version>${openliberty.maven.version}</version>
-                    <executions>
-                        <execution>
-                            <id>package-server</id>
-                            <phase>package</phase>
-                            <goals>
-                                <goal>create-server</goal>
-                                <goal>install-apps</goal>
-                            </goals>
-                            <configuration>
-                                <outputDirectory>target/wlp-package</outputDirectory>
-                            </configuration>
-                        </execution>
-                    </executions>
-                    <configuration>
-                        <assemblyArtifact>
-                            <groupId>io.openliberty</groupId>
-                            <artifactId>openliberty-webProfile8</artifactId>
-                            <version>${openliberty.version}</version>
-                            <type>zip</type>
-                        </assemblyArtifact>
-                        <configFile>target/classes/config/server.xml</configFile>
-                        <appArchive>${project.build.directory}/${project.build.finalName}.war</appArchive>
-                        <installAppPackages>project</installAppPackages>
-                        <configDirectory>${project.basedir}/src/main/liberty/server</configDirectory>
-                        <appsDirectory>apps</appsDirectory>
-                        <looseApplication>true</looseApplication>
-                    </configuration>
-                </plugin>
-            </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
         </pluginManagement>
     </build>
 
